@@ -7,7 +7,11 @@ This mod adds additional functionality on top of Humanoid Alien Races and adds s
 
 * Full custom disease implementation that allows you to create race specific diseases while preventing human diseases from affecting your pawns
 
+* Flight - allow your race to glide or hover over objects, preventing them from being slowed by obstacles
+
+* Ghost Mode - allow your race to phase right through walls (good luck balancing this)
+
 * 2 new hediff comps and 1 new hediff giver - Make your disease hediff spread to other nearby pawns of the same race, spread filth around your pawn after reaching a specified severity, and easily swap out an incoming hediff with a different one 
 
 ### Upcoming Features
-* Flight - allow your race to glide or hover over objects, preventing them from being slowed by obstacles
+* Nothing currently planned
