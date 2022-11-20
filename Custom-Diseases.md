@@ -135,6 +135,10 @@ The next step is to make an IncidentDef for each new disease you want to add. If
 <summary>IncidentDefs</summary>
 
 ```xml
+  <IncidentCategoryDef>
+    <defName>YourRace_Disease</defName>
+  </IncidentCategoryDef>
+
   <IncidentDef Name="YourRaceDiseaseIncident" Abstract="True">
     <workerClass>Dios.MGF.IncidentWorker_DiseaseCustom</workerClass>
     <treeDef>YourPawnRace</treeDef>
@@ -168,7 +172,28 @@ The next step is to make an IncidentDef for each new disease you want to add. If
 ```
 </details>
 
-Now there are two things to take note of here. First is the custom workerClass, which is what specifies that this should only apply to your race. Second is the treeDef that you set to your race's defName to specify the exact race you want it to affect. Why treeDef, you ask? Well, just don't ask.
+Now there are a few things to take note of here. First is the IncidentCategoryDef, which you will need if you want your diseases to trigger with the storyteller like the normal ones do. Second is the custom workerClass, which is what specifies that this should only apply to your race. Third is the treeDef that you set to your race's defName to specify the exact race you want it to affect. Why treeDef, you ask? Don't ask.
+
+Finally, you'll have to add a patch to the storyteller so the diseases will actually trigger naturally. This goes in your patches folder at the root of your mod file structure. YourMod/Patches/Patches.xml
+
+<details>
+<summary>Example Patch</summary>
+
+```xml
+<Patch>
+  <Operation Class="PatchOperationAdd">
+    <success>Normal</success>
+    <xpath>Defs/StorytellerDef/comps</xpath>
+    <value>
+      <li Class="StorytellerCompProperties_Disease">
+	<category>YourRace_Disease</category>
+	<minDaysPassed>12</minDaysPassed>
+      </li>
+    </value>
+  </Operation>
+</Patch>
+```
+</details>
 
 ### How do I disable human diseases on my race?
 
