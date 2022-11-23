@@ -124,7 +124,7 @@ Next you'll need to define the egg itself. If you want, the base game has fertil
         <maxSafeTemperature>50</maxSafeTemperature>
         <progressPerDegreePerTick>0.00003</progressPerDegreePerTick>
       </li>
-      <li Class="Dios.MGF.CompProperties_HatcherCustom">
+      <li Class="CompProperties_Hatcher">
         <hatcherDaystoHatch>15</hatcherDaystoHatch>
         <hatcherPawn>Harpy</hatcherPawn>
       </li>
